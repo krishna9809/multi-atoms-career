@@ -20,8 +20,9 @@ export default function OpportunitiesSection() {
       });
   }, []);
 
-  const params = new URLSearchParams(window.location.search);
-const searchQuery = params.get("search")?.toLowerCase() || "";
+  const searchQuery = typeof window !== "undefined"
+    ? new URLSearchParams(window.location.search).get("search")?.toLowerCase() || ""
+    : "";
 
 const filtered = opportunities.filter(o => {
   const matchesFilter = filter === "All" || o.type === filter.slice(0, -1);
